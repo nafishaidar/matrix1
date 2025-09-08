@@ -1,0 +1,19 @@
+# Input matrix
+n = int(input("Enter size of square matrix: "))
+
+print(f"Enter elements of {n}x{n} matrix:")
+matrix = []
+for i in range(n):
+    row = list(map(int, input().split()))
+    matrix.append(row)
+primary_sum = 0
+secondary_sum = 0
+
+for i in range(n):
+    primary_sum += matrix[i][i]           
+    secondary_sum += matrix[i][n - 1 - i]
+total = primary_sum + secondary_sum
+if n % 2 == 1:  
+    total -= matrix[n // 2][n // 2]
+
+print("Total diagonal sum =", total)
